@@ -1,0 +1,388 @@
+
+/* ====================================
+   PALETA DE COLORES - GEOPWA
+   ==================================== */
+
+:root {
+    --fondo: #F5F0FF;
+    --tarjeta: #FFFFFF;
+    --primario: #7C3AED;
+    --secundario: #A78BFA;
+    --lila-claro: #E9D5FF;
+    --lavanda: #C4B5FD;
+    --morado-oscuro: #4C1D95;
+    --texto: #3B2864;
+    --texto-secundario: #78669A;
+    --borde: #DDD0F5;
+    --sombra: rgba(124, 58, 237, 0.12);
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #F5F0FF,
+        #E9D5FF,
+        #F5F0FF
+    );
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+/* ENCABEZADO */
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+    background: linear-gradient(
+        135deg,
+        #C4B5FD,
+        #A78BFA,
+        #7C3AED
+    );
+    color: white;
+    border-radius: 0 0 32px 32px;
+    box-shadow: 0 8px 25px var(--sombra);
+}
+
+.logo-app {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 20px #4C1D9533;
+}
+
+header h1 {
+    font-size: 38px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    margin: 0 0 8px;
+}
+
+header p {
+    color: #FFFFFF;
+    margin: 0;
+    font-size: 15px;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    max-width: 850px;
+    padding: 25px 20px;
+    margin: auto;
+}
+
+/* TARJETAS */
+
+.card {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px var(--sombra);
+}
+
+h2 {
+    color: var(--morado-oscuro);
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+/* MAPA */
+
+#mapa {
+    width: 100%;
+    height: 350px;
+    border-radius: 18px;
+    background: var(--lila-claro);
+    border: 2px solid var(--borde);
+    overflow: hidden;
+}
+
+/* COORDENADAS */
+
+.coordenadas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.dato {
+    background: #F5F0FF;
+    border: 1px solid var(--borde);
+    padding: 18px 10px;
+    border-radius: 15px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.dato span {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.dato strong {
+    color: var(--primario);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* BOTONES */
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    margin-top: 12px;
+    background: linear-gradient(
+        135deg,
+        #8B5CF6,
+        #7C3AED
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 10px var(--sombra);
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 6px 15px var(--sombra);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--lavanda);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* BOTÓN DE UBICACIÓN */
+
+#btn-ubicar {
+    background: linear-gradient(
+        135deg,
+        #A78BFA,
+        #7C3AED
+    );
+}
+
+/* BOTÓN DE SEGUIMIENTO */
+
+#btn-seguimiento {
+    background: #E9D5FF;
+    color: #4C1D95;
+}
+
+/* BOTÓN PARA DETENER */
+
+#btn-detener {
+    background: #F5F0FF;
+    color: #6D28D9;
+    border: 1px solid #C4B5FD;
+}
+
+/* BOTÓN DE VIBRACIÓN */
+
+#btn-vibrar {
+    background: linear-gradient(
+        135deg,
+        #8B5CF6,
+        #7C3AED
+    );
+}
+
+/* MENSAJES DE ESTADO */
+
+#estado {
+    color: var(--primario);
+    text-align: center;
+    background: #F5F0FF;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* INFORMACIÓN DEL DESTINO */
+
+#destino {
+    background: #F5F0FF;
+    color: var(--texto-secundario);
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+}
+
+#distancia {
+    color: var(--morado-oscuro);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* CONTROLES DEL MAPA LEAFLET */
+
+.leaflet-bar {
+    border: none !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+    box-shadow: 0 3px 12px var(--sombra) !important;
+}
+
+.leaflet-bar a {
+    background: #FFFFFF !important;
+    color: #7C3AED !important;
+}
+
+.leaflet-bar a:hover {
+    background: #E9D5FF !important;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 15px;
+    background: #FFFFFF;
+    color: #4C1D95;
+}
+
+.leaflet-popup-tip {
+    background: #FFFFFF;
+}
+
+.leaflet-popup-content {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 600;
+}
+
+/* MARCADORES PERSONALIZADOS */
+
+.marcador-lila {
+    background: transparent;
+    border: none;
+}
+
+.marcador-lila svg {
+    filter: drop-shadow(0 3px 4px #4C1D9555);
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ANIMACIÓN DE ENTRADA */
+
+.card {
+    animation: aparecer 0.5s ease-out;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        animation: none;
+    }
+
+    button {
+        transition: none;
+    }
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .logo-app {
+        width: 70px;
+        height: 70px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    #mapa {
+        height: 300px;
+    }
+
+    .coordenadas {
+        gap: 7px;
+    }
+
+    .dato {
+        padding: 12px 5px;
+    }
+
+    .dato strong {
+        font-size: 13px;
+    }
+
+    .dato span {
+        font-size: 11px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}

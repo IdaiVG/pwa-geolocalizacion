@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#A78BFA">
+
+    <meta name="description"
+          content="GeoPWA - Aplicación de geolocalización y mapas interactivos">
+
+    <title>GeoPWA UTXJ</title>
+
+    <!-- Manifiesto PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Iconos -->
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Estilos de Leaflet -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <img
+            src="icon-192.png"
+            alt="Logo GeoPWA"
+            class="logo-app"
+        >
+
+        <h1>GeoPWA</h1>
+
+        <p>Explora, localiza y descubre</p>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main>
+
+        <!-- TARJETA DE UBICACIÓN -->
+
+        <section class="card">
+
+            <h2>📍 Mi ubicación</h2>
+
+            <p>
+                Descubre tu ubicación actual y explora
+                el mapa interactivo.
+            </p>
+
+            <!-- MAPA INTERACTIVO -->
+
+            <div id="mapa"></div>
+
+            <!-- DATOS DE GEOLOCALIZACIÓN -->
+
+            <div class="coordenadas">
+
+                <div class="dato">
+
+                    <span>Latitud</span>
+
+                    <strong id="latitud">--</strong>
+
+                </div>
+
+                <div class="dato">
+
+                    <span>Longitud</span>
+
+                    <strong id="longitud">--</strong>
+
+                </div>
+
+                <div class="dato">
+
+                    <span>Precisión</span>
+
+                    <strong id="precision">--</strong>
+
+                </div>
+
+            </div>
+
+            <!-- ESTADO DE LA UBICACIÓN -->
+
+            <p id="estado" role="status" aria-live="polite">
+
+                Esperando coordenadas...
+
+            </p>
+
+            <!-- BOTONES -->
+
+            <button id="btn-ubicar" type="button">
+
+                📍 Obtener ubicación
+
+            </button>
+
+            <button id="btn-seguimiento" type="button">
+
+                🧭 Iniciar seguimiento
+
+            </button>
+
+            <button id="btn-detener" type="button" disabled>
+
+                ⏹ Detener seguimiento
+
+            </button>
+
+        </section>
+
+        <!-- TARJETA DE DESTINO -->
+
+        <section class="card">
+
+            <h2>🏁 Mi destino</h2>
+
+            <p>
+                Selecciona un punto en el mapa para
+                establecer tu próximo destino.
+            </p>
+
+            <p id="destino">
+
+                Sin destino seleccionado
+
+            </p>
+
+            <p id="distancia">
+
+                Distancia: --
+
+            </p>
+
+            <button id="btn-vibrar" type="button" disabled>
+
+                📳 Vibrar al llegar
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <strong>GeoPWA</strong>
+
+        <p>Geolocalización y mapas interactivos</p>
+
+        <p>Práctica Semana 13 | Aplicaciones Web Progresivas</p>
+
+    </footer>
+
+    <!-- LIBRERÍA LEAFLET -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <!-- LÓGICA DE LA APLICACIÓN -->
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
