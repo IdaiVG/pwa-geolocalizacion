@@ -417,7 +417,7 @@ La guía solicita un miniproyecto funcional, pero no establece una cantidad obli
 
 Estado inicial de las pruebas: pendiente de verificar en el dispositivo real. No se afirman resultados que todavía no se han comprobado.
 
-<!-- ## 16. Preguntas para la exposición o revisión docente
+## 16. Preguntas para la exposición o revisión docente
 
 | Pregunta | Respuesta sugerida |
 |---|---|
@@ -433,7 +433,7 @@ Estado inicial de las pruebas: pendiente de verificar en el dispositivo real. No
 | ¿Funciona completamente sin internet? | No necesariamente. La interfaz puede cargar desde caché, pero los mapas externos y la obtención de posición pueden estar limitados. |
 | ¿Cómo se detecta la llegada? | Se calcula la distancia entre la posición actual y el destino; se compara con el umbral de 30 metros. |
 | ¿Por qué no vibra en todos los dispositivos? | La Vibration API depende del soporte del navegador, hardware y condiciones de uso. |
-| ¿Qué diferencia hay entre PWA y app nativa? | La PWA usa APIs del navegador y puede instalarse desde la web; una app nativa suele tener mayor integración con el sistema operativo. | -->
+| ¿Qué diferencia hay entre PWA y app nativa? | La PWA usa APIs del navegador y puede instalarse desde la web; una app nativa suele tener mayor integración con el sistema operativo. | 
 
 ## 17. Conclusión
 
