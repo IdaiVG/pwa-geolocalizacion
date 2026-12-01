@@ -82,7 +82,7 @@ flowchart TD
 
 No. GeoPWA es una aplicación frontend que se ejecuta en el navegador. No requiere SQLite, Firebase, MySQL ni un servidor backend propio. Live Server entrega archivos estáticos durante el desarrollo; un alojamiento HTTPS cumple esa función en producción. La Cache API almacena recursos de la aplicación en el navegador, no registros de ubicación. Las coordenadas y el destino se conservan temporalmente en variables JavaScript y no se guardan como historial permanente. OpenStreetMap es un servicio externo de mapas, no una base de datos propia del proyecto.
 
-## 6. Partes importantes del código y cómo explicarlas
+## 6. Partes importantes del código
 
 Los siguientes fragmentos corresponden a la implementación propuesta en la guía de desarrollo. Son extractos explicativos, no reemplazan los archivos completos.
 
@@ -333,7 +333,7 @@ Para regresar a la ubicación real, desactivar la simulación en Sensors.
 
 1. Abrir `F12` → **Application** → **Service Workers**.
 2. Confirmar que `sw.js` esté activado.
-3. Abrir **Cache Storage** → `geopwa-v1` (o la versión vigente).
+3. Abrir **Cache Storage** → `geopwa-v4` (o la versión vigente).
 4. Revisar que existan los recursos locales definidos en `ASSETS`.
 5. Recargar normalmente mientras aún hay conexión para que el Service Worker controle la página y pueda almacenar recursos adicionales.
 6. En **Network**, seleccionar **Offline** y recargar normalmente.
@@ -417,7 +417,7 @@ La guía solicita un miniproyecto funcional, pero no establece una cantidad obli
 
 Estado inicial de las pruebas: pendiente de verificar en el dispositivo real. No se afirman resultados que todavía no se han comprobado.
 
-## 16. Preguntas para la exposición o revisión docente
+<!-- ## 16. Preguntas para la exposición o revisión docente
 
 | Pregunta | Respuesta sugerida |
 |---|---|
@@ -433,17 +433,8 @@ Estado inicial de las pruebas: pendiente de verificar en el dispositivo real. No
 | ¿Funciona completamente sin internet? | No necesariamente. La interfaz puede cargar desde caché, pero los mapas externos y la obtención de posición pueden estar limitados. |
 | ¿Cómo se detecta la llegada? | Se calcula la distancia entre la posición actual y el destino; se compara con el umbral de 30 metros. |
 | ¿Por qué no vibra en todos los dispositivos? | La Vibration API depende del soporte del navegador, hardware y condiciones de uso. |
-| ¿Qué diferencia hay entre PWA y app nativa? | La PWA usa APIs del navegador y puede instalarse desde la web; una app nativa suele tener mayor integración con el sistema operativo. |
+| ¿Qué diferencia hay entre PWA y app nativa? | La PWA usa APIs del navegador y puede instalarse desde la web; una app nativa suele tener mayor integración con el sistema operativo. | -->
 
 ## 17. Conclusión
 
 GeoPWA integra capacidades del dispositivo mediante APIs web sin requerir un backend propio. La geolocalización permite obtener y representar posiciones, mientras que el manifiesto y el Service Worker proporcionan capacidades progresivas de instalación y carga offline. El seguimiento continuo y la vibración amplían la experiencia, sujetos a los permisos y compatibilidad del dispositivo. La validación final debe realizarse con pruebas de navegador y teléfono físico.
-
-## 18. Referencias
-
-- Material de clase: *Práctica Guiada Semana 13 — Acceso al Dispositivo en PWA*, páginas 8–19.
-- [MDN: Geolocation API](https://developer.mozilla.org/es/docs/Web/API/Geolocation_API)
-- [MDN: Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
-- [MDN: Vibration API](https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API)
-- [Leaflet: documentación](https://leafletjs.com/reference.html)
-- [GitHub Pages: documentación](https://docs.github.com/es/pages)

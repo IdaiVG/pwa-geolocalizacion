@@ -837,7 +837,13 @@ if ("serviceWorker" in navigator) {
 
 
 // =============================================
-// 17. INICIAR APLICACIÓN
+// 17. INICIAR APLICACIÓN AUTOMÁTICAMENTE
 // =============================================
 
-inicializarMapa();
+document.addEventListener("DOMContentLoaded", () => {
+
+    inicializarMapa();
+
+    iniciarSeguimiento();
+
+});

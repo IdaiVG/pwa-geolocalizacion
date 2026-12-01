@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "geopwa-v1";
+const CACHE_NAME = "geopwa-v4";
 
 const ASSETS = [
     "./",
@@ -11,7 +11,9 @@ const ASSETS = [
     "./icon-512.png"
 ];
 
-// INSTALACIÓN
+// =============================================
+// 1. INSTALACIÓN DEL SERVICE WORKER
+// =============================================
 
 self.addEventListener("install", event => {
 
@@ -25,7 +27,9 @@ self.addEventListener("install", event => {
 
 });
 
-// ACTIVACIÓN
+// =============================================
+// 2. ACTIVACIÓN Y ELIMINACIÓN DE CACHÉ ANTERIOR
+// =============================================
 
 self.addEventListener("activate", event => {
 
@@ -48,13 +52,16 @@ self.addEventListener("activate", event => {
 
 });
 
-// FUNCIONAMIENTO SIN CONEXIÓN
+// =============================================
+// 3. FUNCIONAMIENTO SIN CONEXIÓN
+// =============================================
 
 self.addEventListener("fetch", event => {
 
     if (event.request.method !== "GET") return;
 
     // No almacenar automáticamente teselas del mapa.
+
     if (
         event.request.url.includes(
             "tile.openstreetmap.org"
@@ -74,53 +81,57 @@ self.addEventListener("fetch", event => {
 
     event.respondWith(
 
-        caches.match(event.request)
-            .then(cachedResponse => {
+        caches.open(CACHE_NAME).then(async cache => {
 
-                if (cachedResponse) {
-                    return cachedResponse;
+            try {
+
+                // Intentar obtener la versión actualizada
+                // del archivo desde el servidor.
+
+                const response = await fetch(event.request);
+
+                if (response.ok ||
+                    response.type === "opaque") {
+
+                    await cache.put(
+                        event.request,
+                        response.clone()
+                    ).catch(() => {});
+
                 }
 
-                return fetch(event.request)
-                    .then(response => {
+                return response;
 
-                        if (
-                            response.ok ||
-                            response.type === "opaque"
-                        ) {
+            } catch (error) {
 
-                            const copia = response.clone();
+                // Si no hay internet, recuperar
+                // el archivo almacenado en caché.
 
-                            return caches.open(CACHE_NAME)
-                                .then(cache =>
-                                    cache.put(
-                                        event.request,
-                                        copia
-                                    )
-                                )
-                                .catch(() => {})
-                                .then(() => response);
+                const cachedResponse =
+                    await cache.match(event.request);
 
-                        }
+                if (cachedResponse) {
 
-                        return response;
+                    return cachedResponse;
 
-                    })
-                    .catch(() => {
+                }
 
-                        if (
-                            event.request.mode === "navigate"
-                        ) {
+                // Recuperar la página principal.
 
-                            return caches.match("./index.html");
+                if (event.request.mode === "navigate") {
 
-                        }
+                    const pagina =
+                        await cache.match("./index.html");
 
-                        return Response.error();
+                    return pagina || Response.error();
 
-                    });
+                }
 
-            })
+                return Response.error();
+
+            }
+
+        })
 
     );
 
